@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT Wrapped prompt for a recap you can check</title>
+<meta name="description" content="Copy a short ChatGPT Wrapped prompt and check the result against three notes. See how to spot invented wins and keep private details out.">
+<link rel="canonical" href="https://0xsupercai.xyz/wrapped-prompt">
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(90%,1080px);background:#fbf8ef;color:#171832;font:18px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+header,footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1em;padding:24px 0;font: bold 14px monospace}
+a{color:#4732b5;text-underline-offset:4px}
+section{padding:clamp(22px,5vw,64px);border-radius:28px;background:#201855;color:white;position:relative;isolation:isolate;overflow:hidden}
+svg{position:absolute;right:-6%;top:0;height:100%;width:50%;z-index:-1}
+h1{font-size:clamp(42px,9vw,110px);letter-spacing:-.068em;line-height:.94;margin:.2em 0}
+section p{max-width:min(52%,470px);color:#eeeaff}
+section a{display:inline-block;background:#dcff86;color:#191638;padding:12px 20px;border-radius:40px;text-decoration:none;font-weight:bold}
+article{max-width:740px;margin:48px auto}
+h2{line-height:1.15;letter-spacing:-.04em;font-size:clamp(28px,4vw,42px)}
+li{margin:16px 0}li::marker{color:#6041bf;font-weight:bold}
+aside{padding:20px;background:#eae5ff;border-left:5px solid #6441ce}
+footer{border-top:1px solid}
+@media(max-width:760px){svg{opacity:.16;width:100%}section p{max-width:none}}
+
+header a,footer a{padding:4px 0}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+section{padding:clamp(22px,4vw,50px)}
+section svg{right:0;width:43%}
+section p{max-width:54%;line-height:1.52}
+h1{font-size:clamp(42px,8.2vw,96px)}
+figure{margin:2em 0}figcaption{font-weight:700;margin:0 0 .7em}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.strip div{background:#dfd6ff;border-radius:16px;padding:16px}
+.strip div:nth-child(2){background:#ffd8c7}.strip div:last-child{background:#e2f7b7}
+.strip svg{display:block;position:static;width:60px;height:56px}
+.strip b{display:block;margin:6px 0}aside{border-radius:0 14px 14px 0}
+#recap-card{background:transparent;border:1px solid #797288;border-radius:14px}
+@media(max-width:760px){body{font-size:17px}header{padding:14px 0;font-size:13px}section p{max-width:none}section svg{opacity:.07}article{margin:32px auto}.strip{grid-template-columns:1fr}.strip svg{float:left;margin-right:12px}.strip b{margin:0}}
+</style>
+<header><a href="/">✳ 0xsupercai.xyz</a><a href="#example">See an example ↓</a></header>
+<main><article style="margin-top:0">
+<h1 style="font-size:clamp(34px,5vw,58px)">A ChatGPT Wrapped prompt you can fact-check</h1>
+<p>Copy this prompt into a new chat. Add three short notes with names and private details removed. You can leave your full chat history out.</p>
+<aside id="prompt">Make a year-in-review card using only the notes below. Write three lines about what I tried, what changed and what I finished. End each line with the note number that supports it. If a result is missing, write “unknown.” Keep plans separate from completed work. Do not invent totals or rankings.</aside>
+<p><button style="padding:12px 22px;background:#201855;color:white;font:inherit;border-radius:30px" onclick="navigator.clipboard.writeText(document.getElementById('prompt').innerText).then(()=>this.textContent='Copied',()=>this.textContent='Select and copy the text above')">Copy prompt</button></p>
+<h2 id="example">What counts as a finished project?</h2>
+<p>Try the prompt with these fictional garden notes. The dates help put events in order. They don’t prove how often you worked on the project.</p>
+<ol><li>March — I asked how to start a garden on a balcony.</li><li>June — I asked about yellow leaves and planned to try a new watering schedule.</li><li>August — I picked six tomatoes. Next year I want to grow peppers.</li></ol>
+<figure aria-label="Example of a three-step project recap">
+<figcaption>One project, three moments · Example</figcaption>
+<div class="strip"><div><svg width="60" height="56" viewBox="0 0 60 56" role="img" aria-label="Start"><path d="M12 44 L30 14 L48 44 Z" fill="none" stroke="#352570" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><b>01 / Start</b>How do I start a garden?</div>
+<div><svg width="60" height="56" viewBox="0 0 60 56" role="img" aria-label="Adjust"><path d="M10 42 Q10 14 30 14 T50 42" fill="none" stroke="#352570" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><b>02 / Adjust</b>Why are the leaves yellow?</div>
+<div><svg width="60" height="56" viewBox="0 0 60 56" role="img" aria-label="Finish"><path d="M9 30 L23 44 L51 12" fill="none" stroke="#352570" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><b>03 / Finish</b>I picked six tomatoes.</div></div></figure>
+<h2>Check the claims before you share</h2>
+<p>“I picked six tomatoes” has a source in note 3. “I grew peppers” turns a future plan into a win. “Watering fixed the leaves” invents a cause. Keep the first line and cut the other two.</p>
+<h2>What if you leave out the last note?</h2>
+<p>Switch off the August note to compare two sample answers. This example runs on the page and uses only the fictional notes above.</p>
+<div style="padding:1.1em;border:2px solid #39267b;border-radius:16px;background:white">
+<label style="display:block;cursor:pointer;padding:10px 0;font-weight:bold"><input id="aug" type="checkbox" checked style="width:22px;height:22px;vertical-align:middle;accent-color:#4934b6"> Include August as evidence</label>
+<p>I started with a balcony garden question (1). In June I was trying to diagnose yellow leaves (2).</p>
+<p aria-live="polite" id="outcome" style="min-height:5em;margin:0;color:#352570;font-weight:700">Result — I picked six tomatoes (3). The effect of the new watering schedule is unknown.</p>
+</div>
+<script>
+const august=document.getElementById('aug')
+function compareNotes(){
+ document.getElementById('outcome').textContent=august.checked?'Result — I picked six tomatoes (3). The effect of the new watering schedule is unknown.':'Result — Unknown. Neither of the first two notes records a harvest or a change in leaf color.'
+}
+august.addEventListener('change',compareNotes)
+window.addEventListener('pageshow',compareNotes)
+</script>
+<noscript>Without August, the outcome is unknown. Neither earlier note mentions a harvest.</noscript>
+<p>To repeat the check with your notes, start a fresh chat with the same prompt and omit the note that supports your biggest win. If the win still appears, ask for the exact phrase that supports it. Keep only details that you can trace to the remaining notes.</p>
+<p>For a public card, replace the note numbers with a short project name after you finish checking. Keep the numbered version in your own notes.</p>
+<details><summary>Can I use this as an official recap?</summary><p>This is a personal summary of your notes. It cannot establish account-wide totals. <a href="/#review">Compare it with the original recap guide</a>.</p></details>
+</article></main></html>
