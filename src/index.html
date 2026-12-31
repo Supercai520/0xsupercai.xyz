@@ -21,6 +21,21 @@ li{margin:16px 0}li::marker{color:#6041bf;font-weight:bold}
 aside{padding:20px;background:#eae5ff;border-left:5px solid #6441ce}
 footer{border-top:1px solid}
 @media(max-width:760px){svg{opacity:.16;width:100%}section p{max-width:none}}
+
+header a,footer a{padding:4px 0}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+section{padding:clamp(22px,4vw,50px)}
+section svg{right:0;width:43%}
+section p{max-width:54%;line-height:1.52}
+h1{font-size:clamp(42px,8.2vw,96px)}
+figure{margin:2em 0}figcaption{font-weight:700;margin:0 0 .7em}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.strip div{background:#dfd6ff;border-radius:16px;padding:16px}
+.strip div:nth-child(2){background:#ffd8c7}.strip div:last-child{background:#e2f7b7}
+.strip svg{display:block;position:static;width:60px;height:56px}
+.strip b{display:block;margin:6px 0}aside{border-radius:0 14px 14px 0}
+#recap-card{background:transparent;border:1px solid #797288;border-radius:14px}
+@media(max-width:760px){body{font-size:17px}header{padding:14px 0;font-size:13px}section p{max-width:none}section svg{opacity:.07}article{margin:32px auto}.strip{grid-template-columns:1fr}.strip svg{float:left;margin-right:12px}.strip b{margin:0}}
 </style>
 <header><strong>✳ 0xsupercai.xyz</strong><a href="#review">DIY recap ↓</a></header>
 <main><section>
@@ -29,7 +44,7 @@ footer{border-top:1px solid}
 <rect x="96" y="86" width="208" height="268" rx="104" stroke="#ff9372"/>
 <rect x="142" y="132" width="116" height="176" rx="58" stroke="#dcff86"/></g></svg>
 <h1>ChatGPT<br>Wrapped</h1>
-<p>Looking for your year in chats? Search your saved conversations for “Your Year with ChatGPT” if you opened the 2025 recap. If you missed it, use your own chats to build a personal review below.</p>
+<p>Search your saved conversations for “Your Year with ChatGPT” if you opened the 2025 recap. If you missed it, use your own chats to build a personal review below.</p>
 <a href="https://chatgpt.com/">Open ChatGPT ↗</a></section>
 <article>
 <h2>Why might your recap be missing?</h2>
@@ -43,6 +58,11 @@ footer{border-top:1px solid}
 <li><b>Look for a change.</b> Read a later conversation about the same project. Did you move from asking how to start to fixing a specific problem? Save one question that shows the difference.</li>
 <li><b>Check the outcome.</b> Look at what you actually made or tried. A plan in a chat only tells you what you intended to do.</li>
 </ol>
+<figure aria-label="Example of a three-step project recap">
+<figcaption>One project, three moments · Example</figcaption>
+<div class="strip"><div><svg width="60" height="56" viewBox="0 0 60 56" role="img" aria-label="Start"><path d="M12 44 L30 14 L48 44 Z" fill="none" stroke="#352570" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><b>01 / Start</b>How do I start a garden?</div>
+<div><svg width="60" height="56" viewBox="0 0 60 56" role="img" aria-label="Adjust"><path d="M10 42 Q10 14 30 14 T50 42" fill="none" stroke="#352570" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><b>02 / Adjust</b>Why are the leaves yellow?</div>
+<div><svg width="60" height="56" viewBox="0 0 60 56" role="img" aria-label="Finish"><path d="M9 30 L23 44 L51 12" fill="none" stroke="#352570" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><b>03 / Finish</b>I picked six tomatoes.</div></div></figure>
 <aside><b>Try this in your notes</b><br>At first I needed help with ___. By the end of the year I was asking ___. The thing I actually finished was ___. My next question is ___.</aside>
 <p>Before sharing, remove names and private details. If you reviewed only one project, give it a project title so readers know what your recap covers.</p>
 <aside id="recap-card" aria-label="Advertisement">
