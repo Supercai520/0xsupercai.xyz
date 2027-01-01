@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="commission-factory-verification" content="64ccccebe5014b4eafc6b9b5e9a702b2" />
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChatGPT Wrapped 2026 | Which messages count at midnight?</title>
+<meta name="description" content="Build a 2026 ChatGPT year review with one time zone. Switch between three clocks to see which messages count when a chat crosses New Year’s Eve.">
+<link rel="canonical" href="https://0xsupercai.xyz/wrapped-2026">
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(90%,1080px);background:#fbf8ef;color:#171832;font:18px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+header,footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1em;padding:24px 0;font: bold 14px monospace}
+a{color:#4732b5;text-underline-offset:4px}
+section{padding:clamp(22px,5vw,64px);border-radius:28px;background:#201855;color:white;position:relative;isolation:isolate;overflow:hidden}
+svg{position:absolute;right:-6%;top:0;height:100%;width:50%;z-index:-1}
+h1{font-size:clamp(42px,9vw,110px);letter-spacing:-.068em;line-height:.94;margin:.2em 0}
+section p{max-width:min(52%,470px);color:#eeeaff}
+section a{display:inline-block;background:#dcff86;color:#191638;padding:12px 20px;border-radius:40px;text-decoration:none;font-weight:bold}
+article{max-width:740px;margin:48px auto}
+h2{line-height:1.15;letter-spacing:-.04em;font-size:clamp(28px,4vw,42px)}
+li{margin:16px 0}li::marker{color:#6041bf;font-weight:bold}
+aside{padding:20px;background:#eae5ff;border-left:5px solid #6441ce}
+footer{border-top:1px solid}
+@media(max-width:760px){svg{opacity:.16;width:100%}section p{max-width:none}}
+
+header a,footer a{padding:4px 0}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+section{padding:clamp(22px,4vw,50px)}
+section svg{right:0;width:43%}
+section p{max-width:54%;line-height:1.52}
+h1{font-size:clamp(42px,8.2vw,96px)}
+figure{margin:2em 0}figcaption{font-weight:700;margin:0 0 .7em}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.strip div{background:#dfd6ff;border-radius:16px;padding:16px}
+.strip div:nth-child(2){background:#ffd8c7}.strip div:last-child{background:#e2f7b7}
+.strip svg{display:block;position:static;width:60px;height:56px}
+.strip b{display:block;margin:6px 0}aside{border-radius:0 14px 14px 0}
+#recap-card{background:transparent;border:1px solid #797288;border-radius:14px}
+@media(max-width:760px){body{font-size:17px}header{padding:14px 0;font-size:13px}section p{max-width:none}section svg{opacity:.07}article{margin:32px auto}.strip{grid-template-columns:1fr}.strip svg{float:left;margin-right:12px}.strip b{margin:0}}
+
+article{margin:0 auto 48px}h1{font-size:clamp(34px,5vw,58px);line-height:1.05;letter-spacing:-.045em}
+figure{background:#201855;color:white;border-radius:22px;padding:clamp(15px,4vw,30px);margin:1.3em 0}
+button{font:inherit;font-weight:600;border-radius:24px;background:transparent;color:white;border:1px solid #ccc;padding:8px 14px;margin:4px}
+button[aria-pressed=true]{background:#dcff86;color:#201855}button:focus-visible{outline-color:white}
+.clock{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:18px 0}
+.clock span{background:#40366c;border-radius:12px;text-align:center;padding:12px 0;font-size:clamp(15px,3vw,20px)}
+.clock b{display:block;font-size:1.28em}.clock .yes{background:#dcff86;color:#201855}
+</style>
+<header><a href="/">✳ 0xsupercai.xyz</a>DIY YEAR REVIEW</header>
+<main><article>
+<h1>ChatGPT Wrapped 2026<br>Which messages count?</h1>
+<p><strong>How to get ChatGPT year review?</strong> For a DIY review, pick one time zone and count your messages dated January 1 through December 31 in that zone. If a chat runs past midnight on New Year’s Eve, split it at the message level.</p>
+<figure>
+<figcaption>One fictional chat · Three messages you sent</figcaption>
+<div role="group" aria-label="Choose a time zone">
+<button aria-pressed="true">UTC</button><button aria-pressed="false">Los Angeles</button><button aria-pressed="false">Tokyo</button>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div class="clock"><span class="yes">Dec 31<b>23:55</b>2026</span><span>Jan 1<b>00:05</b>2027</span><span>Jan 1<b>08:05</b>2027</span></div>
+<strong id="total">UTC · 1 of 3 messages in 2026</strong>
+</div></figure>
+<script>
+const zones=['UTC','America/Los_Angeles','Asia/Tokyo']
+const buttons=document.querySelectorAll('button')
+buttons.forEach((btn,i)=>btn.onclick=()=>{
+const fmt=new Intl.DateTimeFormat('en-US',{timeZone:zones[i],month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+let count=0
+const entries=['2026-12-31T23:55Z','2027-01-01T00:05Z','2027-01-01T08:05Z']
+document.querySelectorAll('.clock span').forEach((node,j)=>{
+const t=Object.fromEntries(fmt.formatToParts(new Date(entries[j])).map(p=>[p.type,p.value]))
+const yes=t.year==='2026'
+count+=Number(yes)
+node.classList.toggle('yes',yes)
+node.innerHTML=t.month+' '+t.day+'<b>'+t.hour+':'+t.minute+'</b>'+t.year
+})
+buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
+document.querySelector('#total').textContent=btn.textContent+' · '+count+' of 3 messages in 2026'
+})
+</script>
+<h2>Why does the total change?</h2>
+<p>Switch to Los Angeles. The second message moves from January 1 at 00:05 to December 31 at 16:05. The third lands five minutes too late. Switch to Tokyo and even the first message arrives on January 1, at 08:55.</p>
+<p>You can repeat the test on paper. Start with the three UTC times above. Subtract eight hours for Los Angeles on these dates or add nine for Tokyo. Carry the date across midnight. For other dates, use a city clock that accounts for daylight saving time.</p>
+<h2>Is that one chat or two?</h2>
+<p>In Los Angeles, both qualifying messages belong to the same thread. Write “2 messages in 1 active chat.” Assigning the entire thread to its opening date would pull a third message into 2026. Using its last reply would erase both December messages from your tally.</p>
+<aside><strong>Try the boundary.</strong> Move the last message back five minutes to 08:00 UTC. That is exactly midnight in Los Angeles and still outside 2026. Move it back one more minute and all three count.</aside>
+<h2>What if I only have dates?</h2>
+<p>Keep the dates as shown and label the result “displayed dates.” If you only have a date for the thread, count dated threads and leave message totals blank. This exercise defines a personal counting rule. It makes no claim about how OpenAI calculates a recap.</p>
+<p>Once you have your totals, <a href="/wrapped-prompt">turn three notes into a recap</a> and keep the time zone next to each number.</p>
+</article></main>
+<footer>Independent guide · Unaffiliated with OpenAI<a href="#">Back to top ↑</a></footer>
+</html>
