@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="commission-factory-verification" content="64ccccebe5014b4eafc6b9b5e9a702b2" />
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChatGPT Wrapped | What to leave off a shared recap card</title>
+<meta name="description" content="Make a ChatGPT Wrapped card from a short note. Toggle three clues in a fictional volunteer roster to see why removing names alone can leave someone recognizable.">
+<link rel="canonical" href="https://0xsupercai.xyz/wrapped-sharing">
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(90%,1080px);background:#fbf8ef;color:#171832;font:18px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+header,footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1em;padding:24px 0;font: bold 14px monospace}
+a{color:#4732b5;text-underline-offset:4px}
+section{padding:clamp(22px,5vw,64px);border-radius:28px;background:#201855;color:white;position:relative;isolation:isolate;overflow:hidden}
+svg{position:absolute;right:-6%;top:0;height:100%;width:50%;z-index:-1}
+h1{font-size:clamp(42px,9vw,110px);letter-spacing:-.068em;line-height:.94;margin:.2em 0}
+section p{max-width:min(52%,470px);color:#eeeaff}
+section a{display:inline-block;background:#dcff86;color:#191638;padding:12px 20px;border-radius:40px;text-decoration:none;font-weight:bold}
+article{max-width:740px;margin:48px auto}
+h2{line-height:1.15;letter-spacing:-.04em;font-size:clamp(28px,4vw,42px)}
+li{margin:16px 0}li::marker{color:#6041bf;font-weight:bold}
+aside{padding:20px;background:#eae5ff;border-left:5px solid #6441ce}
+footer{border-top:1px solid}
+@media(max-width:760px){svg{opacity:.16;width:100%}section p{max-width:none}}
+
+header a,footer a{padding:4px 0}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+section{padding:clamp(22px,4vw,50px)}
+section svg{right:0;width:43%}
+section p{max-width:54%;line-height:1.52}
+h1{font-size:clamp(42px,8.2vw,96px)}
+figure{margin:2em 0}figcaption{font-weight:700;margin:0 0 .7em}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.strip div{background:#dfd6ff;border-radius:16px;padding:16px}
+.strip div:nth-child(2){background:#ffd8c7}.strip div:last-child{background:#e2f7b7}
+.strip svg{display:block;position:static;width:60px;height:56px}
+.strip b{display:block;margin:6px 0}aside{border-radius:0 14px 14px 0}
+#recap-card{background:transparent;border:1px solid #797288;border-radius:14px}
+@media(max-width:760px){body{font-size:17px}header{padding:14px 0;font-size:13px}section p{max-width:none}section svg{opacity:.07}article{margin:32px auto}.strip{grid-template-columns:1fr}.strip svg{float:left;margin-right:12px}.strip b{margin:0}}
+
+article{margin:0 auto 48px}h1{font-size:clamp(35px,5vw,58px);line-height:1.06;letter-spacing:-.045em}
+figure{background:#112e32;color:white;border-radius:22px;padding:clamp(16px,4vw,32px);margin:1.2em 0}
+figure button{font:600 1rem system-ui;padding:11px 12px;border:1px solid #bdf1d4;background:transparent;color:white;border-radius:14px}
+button[aria-pressed=true]{background:#bdf1d4;color:#112e32}
+button[aria-pressed=true]::before{content:"✓ "}button:focus-visible{outline-color:white}
+#marks{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;max-width:380px;margin:18px 0 10px}
+#marks span{display:grid;place-items:center;border:1px solid #bdf1d4;aspect-ratio:1;border-radius:50%;font:700 15px system-ui}
+#marks .match{background:#bdf1d4;color:#112e32;border-radius:5px}
+.controls{display:flex;flex-wrap:wrap;gap:8px}figure small{display:block;margin-top:10px}summary{cursor:pointer;font-weight:700;color:#4732b5;padding:12px 0}
+</style>
+<header><a href="/">✳ 0xsupercai.xyz</a>SHARING GUIDE</header>
+<main><article>
+<h1>ChatGPT Wrapped<br>What should you leave off a recap card?</h1>
+<p>Keep one change you made. Remove names, then check whether a role, date and place together give someone away. Do this before you paste a note into ChatGPT and again before posting the card.</p>
+<figure>
+<figcaption>Eight fictional volunteers. Tap a clue to remove it or put it back.</figcaption>
+<div class="controls" role="group" aria-label="Clues on the card">
+<button aria-pressed="true">Treasurer</button><button aria-pressed="true">May 4</button><button aria-pressed="true">Pier Hall</button>
+</div>
+<div id="marks" aria-hidden="true"><span class="match">A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span></div>
+<strong id="result" aria-live="polite">1 of 8 matches · A</strong>
+<small>Squares match all selected clues. Circles do not.</small>
+</figure>
+<script>
+const buttons=[...document.querySelectorAll('.controls button')]
+const marks=[...document.querySelectorAll('#marks span')]
+buttons.forEach(btn=>btn.onclick=()=>{
+btn.setAttribute('aria-pressed',String(btn.getAttribute('aria-pressed')!=='true'))
+const mask=buttons.reduce((v,b)=>2*v+Number(b.getAttribute('aria-pressed')==='true'),0)
+const names=[]
+marks.forEach((mark,i)=>{
+const match=(i&mask)===0
+mark.classList.toggle('match',match)
+if(match)names.push(mark.textContent)
+})
+document.querySelector('#result').textContent=names.length+' of 8 '+(names.length===1?'matches':'match')+' · '+names.join(', ')
+})
+</script>
+<h2>What is not safe to share with ChatGPT?</h2>
+<p>Leave out personal details you lack permission to disclose. A name is easy to spot. A sentence like “I was the treasurer at the May 4 repair clinic in Pier Hall” looks harmless until someone checks the shift list.</p>
+<details><summary>Check the eight shifts</summary>
+<ul><li>A and B were treasurers on May 4. C and D were treasurers on May 5.</li><li>E and F were hosts on May 4. G and H were hosts on May 5.</li><li>A, C, E and G worked at Pier Hall. The others worked at Hill Hall.</li></ul></details>
+<p>Remove Pier Hall and two treasurers fit, A and B. Keep the venue but remove May 4 and the pair changes to A and C. Someone who attended on May 4 already knows the date, so even the second edit can point to A.</p>
+<p>Clear all three clues. All eight match because the exercise only tests these three facts. The count tells you nothing about who might recognize the story itself.</p>
+<h2>How to generate ChatGPT wrapped?</h2>
+<p>Start a fresh note with the work itself. In our fictional clinic, the first instruction on a repair checklist took a whole paragraph. A volunteer rewrote it in one line. That gives the card a concrete result without the shift details.</p>
+<aside><strong>Example to paste</strong><br>Write one short recap card in the first person. Use only this note. I shortened the first step of a repair checklist from a paragraph to one line. Leave out any claims about time saved.</aside>
+<p><strong>Card to review</strong><br>I rewrote the first step of my repair checklist. What took a paragraph now fits on one line.</p>
+<h2>What else is in the picture?</h2>
+<p>Open the exact image you plan to post. Read the tabs, sidebar and account label around the card. If a colleague could still identify a person from the example, keep the card private or choose a different example.</p>
+<p><a href="/wrapped-prompt">Check the finished card against your notes</a> before you share it.</p>
+</article></main>
+<footer>Independent guide · Unaffiliated with OpenAI<a href="#">Back to top ↑</a></footer>
+</html>
